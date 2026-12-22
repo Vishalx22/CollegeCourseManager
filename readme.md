@@ -1,154 +1,126 @@
-# College CMS - Replit Project Documentation
+# College CMS
 
-## Overview
+A College Content Management System built using Flask and PostgreSQL. The project helps colleges manage faculty details, subjects, teaching workloads, faculty assignments and class timetables.
 
-This is a comprehensive College Content Management System (CMS) built with Flask, designed to manage faculty workloads, subject assignments, and timetable scheduling. The system supports role-based access control for administrators, faculty, and students, with capabilities for Excel data import and comprehensive reporting.
+The application supports three user roles: Admin, Faculty and Student. It also supports importing data from Excel and CSV files.
 
-## System Architecture
+## Tech Stack
 
-### Frontend Architecture
-- **Template Engine**: Jinja2 with Flask
-- **UI Framework**: Bootstrap 5 with custom CSS
-- **JavaScript**: Vanilla JavaScript for interactive features
-- **Icons**: Font Awesome for consistent iconography
-- **Charts**: Chart.js for data visualization
+**Frontend**
+- HTML, CSS and JavaScript
+- Bootstrap 5
+- Jinja2
+- Chart.js
+- Font Awesome
 
-### Backend Architecture
-- **Framework**: Flask with SQLAlchemy ORM
-- **Database**: PostgreSQL (configured via environment variables)
-- **Authentication**: Flask-Login with session management
-- **Forms**: Flask-WTF for form handling and validation
-- **File Upload**: Werkzeug for secure file handling
+**Backend**
+- Python and Flask
+- Flask-SQLAlchemy
+- Flask-Login
+- Flask-WTF
 
-### Application Structure
-```
-├── app.py              # Main Flask application setup
+**Database**
+- PostgreSQL
+- SQLAlchemy ORM
+
+## Project Structure
+
+```text
+├── app.py              # Flask application setup
 ├── main.py             # Application entry point
 ├── models.py           # Database models
-├── forms.py            # Form definitions
+├── forms.py            # Form definitions and validation
 ├── routes.py           # Application routes
-├── utils.py            # Utility functions
-├── templates/          # HTML templates
-├── static/            # Static assets (CSS, JS)
-└── uploads/           # File upload directory
+├── utils.py            # Helper functions
+├── templates/          # Jinja2 HTML templates
+├── static/             # CSS and JavaScript files
+└── uploads/            # Uploaded files
 ```
 
-## Key Components
+## Features
 
-### 1. User Management System
-- **Role-based access**: Admin, Faculty, Student roles
-- **Authentication**: Secure login/logout with password hashing
-- **User profiles**: Complete faculty information including designation and department
+### User Management
+- Login and logout with password hashing.
+- Role-based access for Admin, Faculty and Student.
+- Faculty profiles with department and designation details.
 
-### 2. Faculty Management
-- Faculty CRUD operations
-- Workload tracking based on designation:
-  - Assistant Professor: 18 hours limit
-  - Associate Professor: 16 hours limit  
-  - Professor: 14 hours limit
-- Department and employee ID management
+### Faculty Management
+- Add, view, update and delete faculty records.
+- Manage employee IDs and departments.
+- Track teaching workloads based on faculty designation.
 
-### 3. Subject Management
-- Subject creation with detailed information
-- Lecture, tutorial, and practical hour allocation
-- Subject type classification (Regular/Elective)
-- Semester and department association
+| Designation | Workload Limit |
+|---|---:|
+| Assistant Professor | 18 hours |
+| Associate Professor | 16 hours |
+| Professor | 14 hours |
 
-### 4. Assignment System
-- Faculty-subject assignment management
-- Workload calculation and validation
-- Division-based assignments
-- Assignment tracking and reporting
+### Subject Management
+- Add and manage subjects by department and semester.
+- Configure lecture, tutorial and practical hours.
+- Classify subjects as regular or elective.
 
-### 5. Timetable Management
-- Class schedule creation and management
-- Faculty availability tracking
-- Conflict detection and resolution
-- Semester and division-based filtering
+### Faculty Assignment
+- Assign subjects to faculty members.
+- Manage division-wise assignments.
+- Validate workload limits before creating assignments.
+- Track assigned teaching hours.
 
-### 6. Excel Import System
-- Multi-format support (XLSX, XLS, CSV)
-- Dynamic column mapping
-- Data validation and error handling
-- Import history and tracking
+### Timetable Management
+- Create and manage class schedules.
+- Check faculty availability.
+- Detect scheduling conflicts.
+- Filter timetables by semester and division.
 
-## Data Flow
+### Excel Import
+- Import data from XLSX, XLS and CSV files.
+- Preview data and map columns before importing.
+- Validate records and handle import errors.
+- Track previous imports.
 
-### 1. Authentication Flow
-1. User login via LoginForm
-2. Credentials validated against User model
-3. Session created via Flask-Login
-4. Role-based redirect to appropriate dashboard
+## Environment Variables
 
-### 2. Faculty Assignment Flow
-1. Admin selects faculty and subject
-2. System validates workload limits
-3. Assignment created with hour allocation
-4. Workload automatically calculated and updated
+Configure the following environment variables before running the application.
 
-### 3. Excel Import Flow
-1. File upload and validation
-2. Data preview and column mapping
-3. Data processing and validation
-4. Batch import with error handling
-5. Import session tracking
+| Variable | Description |
+|---|---|
+| `SESSION_SECRET` | Secret key used for Flask sessions |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `UPLOAD_FOLDER` | Directory for uploaded files |
+| `MAX_CONTENT_LENGTH` | Maximum allowed upload size (16 MB) |
 
-### 4. Timetable Creation Flow
-1. Subject and faculty selection
-2. Time slot and day selection
-3. Conflict detection with existing schedules
-4. Schedule entry creation and validation
+Do not commit database credentials or secret keys to the repository.
 
-## External Dependencies
+## Requirements
 
-### Python Packages
-- **Flask**: Web framework
-- **Flask-SQLAlchemy**: ORM for database operations
-- **Flask-Login**: User session management
-- **Flask-WTF**: Form handling and CSRF protection
-- **WTForms**: Form validation
-- **Werkzeug**: WSGI utilities and security
-- **pandas**: Excel file processing
-- **openpyxl**: Excel file manipulation
+- Python 3.8 or later
+- PostgreSQL
+- Access to a PostgreSQL database
+- Write permissions for the uploads directory
 
-### Frontend Dependencies
-- **Bootstrap 5**: Responsive UI framework
-- **Font Awesome**: Icon library
-- **Chart.js**: Data visualization
-- **jQuery**: JavaScript utilities (implicit)
+## Running the Project
 
-### Database
-- **PostgreSQL**: Primary database (configurable via DATABASE_URL)
-- **SQLAlchemy**: Database abstraction layer
+1. Clone the repository.
+2. Install the required Python packages.
+3. Configure the environment variables.
+4. Start the Flask application using the project entry point.
 
-## Deployment Strategy
+## How It Works
 
-### Environment Configuration
-- **SESSION_SECRET**: Flask session encryption key
-- **DATABASE_URL**: PostgreSQL connection string
-- **UPLOAD_FOLDER**: File upload directory path
-- **MAX_CONTENT_LENGTH**: File size limit (16MB)
+**Faculty assignment:** The admin selects a faculty member, subject and division. The system checks the faculty member's workload before saving the assignment.
 
-### Database Setup
-- Automatic table creation via SQLAlchemy
-- Migration support through Flask-Migrate (can be added)
-- Connection pooling with automatic reconnection
+**Timetable creation:** The admin selects the subject, faculty member, day and time slot. The system checks for conflicts before saving the schedule.
 
-### Production Considerations
-- ProxyFix middleware for deployment behind reverse proxy
-- Configurable logging levels
-- File upload size limits
-- Secure file handling with filename sanitization
+**Data import:** The user uploads a file, maps the columns and previews the records. Valid records are then imported into the database.
 
-### Deployment Requirements
-- Python 3.8+ runtime
-- PostgreSQL database
-- File system access for uploads
-- Environment variable configuration
+## Deployment Notes
+
+- Configure PostgreSQL before starting the application.
+- Use environment variables for database credentials and session secrets.
+- Configure `ProxyFix` appropriately when running behind a trusted reverse proxy.
+- Uploaded filenames are sanitized and file size limits are applied.
 
 ## Changelog
-- June 28, 2025. Initial setup
 
-## User Preferences
-
-Preferred communication style: Simple, everyday language.
+### June 28, 2025
+- Initial project setup.
